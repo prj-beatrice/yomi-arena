@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+/uv.lock
+/envs/
+*.egg-info/
+build/
+dist/
+runs/*/
+/runs/*.toml
+!/runs/example.toml
+/pilot/

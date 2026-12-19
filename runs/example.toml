@@ -1,0 +1,50 @@
+# 結果は設定ファイルの .toml を外したディレクトリに保存されます。
+
+[arena]
+# 比較する読み推定器 (2 つ以上指定)
+readers = [
+  # "aivisspeech-engine",
+  # "fugashi-ipadic",
+  # "fugashi-neologd",
+  # "fugashi-unidic",
+  # "fugashi-unidic-lite",
+  # "haqumei",
+  # "jumanpp",
+  # "mecari",
+  # "pykakasi",
+  # "pyopenjtalk",
+  # "pyopenjtalk-plus",
+  # "pyopenjtalk-plus-tsqyomi",
+  "sudachi-core",
+  # "sudachi-full",
+  "sudachi-small",
+  # "voicevox-engine",
+  # "yomikata-unidic",
+  # "yomogi",
+  # "yomogi-bert",
+]
+
+card_size = 20  # 1 カードの原文数
+cards_per_round = 50  # 追加ラウンドで各部門が組むカード数の上限
+min_gain = 0.001  # 原文 1 件あたりの情報量増加率がこの値を超えるペアを追加
+max_rounds = 20  # 初回の総当たりを含むラウンド数の上限
+# seed = 42  # 省略時は実験ごとに無作為に決定
+
+[judging]
+models = ["gemini-3.8-flash", "gemini-4-hydrogen"]  # カードごとに審判を 1 つ無作為に選択
+thinking_level = "LOW"
+# max_output_tokens = 1024  # 省略時はモデル既定の出力上限を使用
+
+[google_cloud]
+project = ""
+location = "global"
+gcs_uri = ""  # 例 "gs://your-bucket/yomi-arena"
+
+[workers]
+startup_seconds = 300  # 初期化と暖機運転のタイムアウト (秒)
+timeout_seconds = 30  # 1 文の読み生成のタイムアウト (秒)
+
+# GitHub Pages / Release へ公開する場合の設定 (任意)
+# [publish]
+# repository = "owner/name"
+# tag = "2026-12-19"

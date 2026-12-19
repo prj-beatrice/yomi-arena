@@ -1,0 +1,252 @@
+:root {
+  --paper: #fff;
+  --ink: #232323;
+  --muted: #595959;
+  --accent: #161616;
+  --band: #ebebeb;
+  --rule: #d6d6d6;
+  --heading: #f8f8f8;
+  --title: "Baskervville", "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK JP", serif;
+  --group: 1.5rem;
+  --section: 2.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #191919;
+    --ink: #e8e8e8;
+    --muted: #b6b6b6;
+    --accent: #fafafa;
+    --band: #383838;
+    --rule: #454545;
+    --heading: #202020;
+  }
+}
+html { background: var(--paper); color: var(--ink); scrollbar-gutter: stable }
+body {
+  max-width: 68rem;
+  margin: auto;
+  padding: 0 clamp(.9rem, 4vw, 3rem) 2rem;
+  font: 1rem/1.6 "Hedvig Letters Sans", system-ui, "Noto Sans CJK JP", sans-serif;
+}
+h1, h2, h3, p { margin: 0 }
+a, button { color: var(--accent) }
+button, summary { cursor: pointer }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+summary { width: fit-content; padding-block: .25rem }
+details, footer { font-size: .875rem; color: var(--muted) }
+
+/* 見出しと開閉ボタンの並びを保ち、説明文だけを見出し全体の幅に広げる。 */
+.mast, .section-head {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .5rem var(--group);
+}
+.mast { padding-top: clamp(1.25rem, 2.5vw, 2rem) }
+.mast h1 { font: 600 clamp(3rem, 5.4vw, 4.5rem)/1.14 var(--title); letter-spacing: -.045em }
+/* 見出しと評価方法のベースラインを揃え、日付だけを一行上に置く。 */
+.mast > p, .mast details { grid-area: 1 / 2 }
+.mast > p, .mast summary { padding-right: .25rem; font-family: "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", sans-serif }
+.mast > p { transform: translateY(-1.35rem); text-align: right; font-size: .82rem; color: var(--muted) }
+.mast summary { margin-left: auto }
+.mast .explanation { padding-bottom: .75rem }
+.section-head h2 { font: 700 1.65rem var(--title) }
+.explanation { contain: inline-size; margin-inline-start: calc(100% - 100cqi); padding-top: .5rem }
+.explanation h2 { margin: var(--group) 0 .5rem; color: var(--ink); line-height: 1.25 }
+.explanation p { margin: .5rem 0 0; max-width: 50rem }
+.explanation p:first-child { margin-top: .75rem }
+dl.explanation { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1rem; margin-block: .5rem 0 }
+.explanation dt { text-align: center; color: var(--ink); font-variant-numeric: tabular-nums }
+.explanation dd { margin: 0 }
+
+/* 順位表・対戦表 */
+.scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; line-height: 1.25; font-variant-numeric: tabular-nums }
+th, td { padding: .25rem .625rem; text-align: right; border-bottom: 1px solid var(--rule) }
+th { background: var(--heading); white-space: nowrap }
+.section-head, .division { margin-top: 1rem }
+.division {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  border: 1px solid var(--rule);
+}
+.division + .division { margin-top: var(--group) }
+.division :is(h2, h3) { display: grid; place-items: center; border-right: 1px solid var(--rule); font: 650 1.28rem/1.2 var(--title) }
+.division :is(h2, h3) span { writing-mode: vertical-rl; letter-spacing: .08em; padding: .6rem 0 }
+.division-body { min-width: 0 }
+.division-body > p { padding: .5rem }
+.ratings, .crosstable { border-collapse: separate; border-spacing: 0 }
+
+/* 順位表 */
+.ratings { --rating-width: 7.5rem }
+.ratings thead th { padding-block: .375rem; font-size: .8rem; color: var(--muted) }
+.ratings thead small { display: block; font-size: .7rem; font-weight: 500 }
+.ratings th:nth-child(3) { box-sizing: border-box; width: var(--rating-width); min-width: var(--rating-width) }
+.ratings tbody td { padding-block: .1875rem .3125rem }
+.ratings tbody tr:last-child td { border-bottom-color: transparent }
+.ratings :is(th, td):nth-child(2) { text-align: left }
+.ratings tbody td:nth-child(-n+2) { font-weight: bold }
+.ratings :is(th, td):nth-child(3) { background: var(--band); color: var(--accent) }
+.ratings tbody tr:hover td:not(.los):not(:nth-child(3)) { background-color: var(--heading) }
+.ratings .los {
+  vertical-align: bottom;
+  padding-block: 0;
+  border-bottom: 0;
+  background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
+}
+.los span {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  padding-left: .2rem;
+  transform: translateY(50%);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: .83rem;
+}
+.ratings tbody td:nth-child(2) { position: relative }
+.estimate { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; white-space: nowrap }
+.estimate b { font-size: 1.35rem; line-height: 1.12; font-weight: 720; letter-spacing: -.035em }
+.estimate small, .ci-label { color: var(--muted); font-weight: 500 }
+.estimate small { display: inline-block; width: 4ch; text-align: left; font-size: .85rem }
+/* Config セルを基準に、右隣の Rating 列の幅だけ描画範囲を広げる。 */
+.rating-plot {
+  position: absolute;
+  inset: auto calc(-1 * var(--rating-width)) 1px 0;
+  pointer-events: none;
+}
+.rating-plot::before, .rating-plot::after {
+  content: "";
+  position: absolute;
+  left: var(--center);
+  transform: translateX(-50%);
+}
+.rating-plot::before { width: var(--ci-width, 0); height: 2px; bottom: 1px; background: var(--muted) }
+.rating-plot::after { bottom: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--ink) }
+@media (min-width: 58rem) {
+  .ratings { --rating-width: 11.75rem }
+}
+
+/* 対戦表 */
+.results { margin-top: 1.75rem; border-top: 2px solid var(--ink) }
+.crosstable { font-size: .9rem; line-height: 1.2 }
+.crosstable :is(th, td) { padding-inline: .5rem; text-align: center; white-space: nowrap; border-bottom: 0 }
+/* 固定列の再描画で横罫線が隠れないよう、次の行の上辺に引く。 */
+.crosstable tbody tr > * { border-top: 1px solid var(--rule) }
+.crosstable tr > :not(:last-child) { border-inline-end: 1px solid var(--rule) }
+.crosstable thead th { padding-block: .375rem }
+.crosstable th:nth-child(2) { position: sticky; left: 0; z-index: 1; text-align: left }
+.crosstable tbody th { background: var(--paper) }
+.crosstable thead .variant { display: block }
+.crosstable thead small, .result-detail { display: block; margin-top: .125rem; color: var(--muted); font-size: .76rem; font-weight: 400 }
+.result-detail { font-size: .8rem }
+.crosstable td:has(button) { position: relative }
+.crosstable td:has(button):is(:hover, :focus-within) { background: var(--band) }
+.crosstable button { font: inherit; font-weight: 650; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px }
+.crosstable button::after { content: ""; position: absolute; inset: 0 }
+
+/* 判定例 */
+.examples {
+  --panel-padding: clamp(1rem, 2.5vw, 1.5rem);
+  box-sizing: border-box;
+  width: min(44rem, 94vw);
+  max-height: 82vh;
+  overflow: auto;
+  padding: 0 var(--panel-padding) var(--panel-padding);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  box-shadow: 0 .7rem 3rem #00000026;
+  overflow-wrap: anywhere;
+}
+.examples::backdrop { background: rgb(0 0 0 / .5) }
+.matchup, .examples h5 { margin: 0; font-size: 1.125rem }
+.matchup {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: calc(var(--panel-padding) + .5rem) 0 .75rem;
+  background: var(--paper);
+  line-height: 1.35;
+}
+.matchup > span:last-child { text-align: right }
+.matchup small { display: block; margin-bottom: .125rem; font-size: .8125rem; color: var(--muted) }
+.matchup .variant { display: inline-block }
+.verdict-counts {
+  text-align: right;
+  text-wrap: balance;
+  font-size: .8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.verdict-counts span { display: inline-block; white-space: nowrap }
+.verdict-counts span + span { margin-inline-start: .5rem }
+.verdict-counts b, .examples table span { color: var(--accent) }
+.examples article { margin-top: var(--group) }
+.examples article + article { margin-top: var(--section) }
+.examples header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .125rem .75rem;
+  margin-bottom: .5rem;
+}
+.examples header small { color: var(--muted) }
+.examples blockquote { margin: 0 0 .75rem; padding: .5rem .75rem; border-inline-start: 2px solid var(--accent); background: var(--heading); font-size: .875rem }
+.examples blockquote p { white-space: pre-wrap }
+.examples blockquote small { display: block; margin-top: .25rem }
+.examples table { table-layout: fixed; line-height: 1.4; font-size: .875rem }
+.examples :is(th, td):first-child { width: 2ch; text-align: center }
+.examples :is(th, td):nth-child(3) { width: 4.5rem; text-align: center }
+.examples table span { display: grid; grid-template-columns: 1fr 1ch 1fr; font-weight: bold }
+.examples table b { font-weight: inherit }
+.examples table b:last-child { grid-column: 3 }
+.examples :is(th, td):last-child, .usage :is(th, td):first-child { text-align: left }
+.examples > button { margin-top: var(--section); padding: .375rem .875rem; font: inherit; background: var(--heading); border: 1px solid var(--rule) }
+
+footer { margin-top: var(--group); overflow-wrap: anywhere }
+footer code { font: inherit }
+footer > p + details { margin-top: .5rem }
+footer > p span { display: inline-block }
+footer details > :not(summary) { margin-top: .5rem }
+footer details[open] { margin-bottom: 1rem }
+footer details + p { margin-top: 1rem }
+footer table { color: var(--ink) }
+.usage :is(th, td) { white-space: nowrap }
+.versions { width: auto }
+.versions :is(th, td) { text-align: left }
+
+@media (max-width: 45rem) {
+  .division { display: block }
+  .division :is(h2, h3) { display: block; border-right: 0; border-bottom: 1px solid var(--rule); padding: .375rem .625rem; font-size: 1.08rem }
+  .division :is(h2, h3) span { writing-mode: horizontal-tb; letter-spacing: normal; padding: 0 }
+  .ratings { --rating-width: 6.3rem; min-width: 45rem; table-layout: fixed }
+  .ratings :is(th, td):is(:first-child, :nth-child(3)) { padding-inline: .3rem }
+  .ratings th:first-child { width: 1.9rem }
+  .ratings :is(th, td):nth-child(2) { padding-inline: .45rem }
+  .ratings th:nth-child(2) { width: clamp(8.3rem, 100vw - 13rem, 17rem) }
+  .ratings td:nth-child(2) span { white-space: nowrap }
+  .ratings th:nth-child(4) { width: 2.8rem }
+  .ratings th:nth-child(5), .ratings th:nth-child(6) { width: 4.4rem }
+  .crosstable tbody .variant { display: block }
+  .crosstable :is(th, td):first-child { padding-inline: .25rem }
+  .crosstable :is(th, td):nth-child(2) { padding-inline: .375rem }
+  .examples { --panel-padding: 1rem }
+  .examples :is(th, td) { padding-inline: .375rem }
+  .examples :is(th, td):nth-child(3) { width: 3.25rem }
+}
+@media (max-width: 36rem) {
+  .verdict-counts { font-size: .75rem }
+  .verdict-counts span + span { margin-inline-start: .25rem }
+  .mast { column-gap: .5rem }
+  .mast h1 { font-size: min(3rem, 15cqi - .75rem); line-height: 3.08rem }
+  .section-head, .division { margin-top: .75rem }
+  .results { margin-top: var(--group) }
+  footer { margin-top: 1rem }
+}

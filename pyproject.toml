@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yomi-arena"
+version = "0.1.0"
+license = "MIT"
+description = "Offline rounds of Japanese reading comparisons with batch inference on Google Cloud"
+requires-python = ">=3.12"
+dependencies = [
+    "SudachiPy>=0.7",
+    "SudachiDict-full",
+    "numpy>=1.24",
+    "pyarrow>=14",
+    "markdown-it-py>=3",
+    "google-genai>=2.0,<3",
+    "google-cloud-storage>=2.16,<4",
+]
+
+[project.scripts]
+yomi-arena = "yomi_arena.cli:main"
+
+[tool.setuptools]
+packages = ["yomi_arena", "yomi_arena.readers"]
+
+[tool.setuptools.package-data]
+yomi_arena = ["EVALUATION.md", "DATA-NOTICE.md", "report.css", "report.js"]
